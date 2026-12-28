@@ -25,8 +25,8 @@ Son diez, y cada uno tiene su propio mundo por dentro. Lo que rodea al lienzo sa
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/autumn.webp" alt="Entrando en Otoño en el arroyo" width="100%" />
-      <br /><b>Otoño en el arroyo</b> · 2011
+      <img src="docs/img/ballerinas.webp" alt="Entrando en Bailarinas" width="100%" />
+      <br /><b>Bailarinas</b> · 2016<br /><sub>Obra original de: Konstantin Razumov, <a href="https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s">«Is Mum out there?»</a></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/img/robin-blue.webp" alt="Entrando en Petirrojo azul" width="100%" />
@@ -35,12 +35,12 @@ Son diez, y cada uno tiene su propio mundo por dentro. Lo que rodea al lienzo sa
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/ballerinas.webp" alt="Entrando en Bailarinas" width="100%" />
-      <br /><b>Bailarinas</b> · 2016<br /><sub>Obra original de: Konstantin Razumov, <a href="https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s">«Is Mum out there?»</a></sub>
-    </td>
-    <td width="50%" align="center" valign="top">
       <img src="docs/img/the-kiss.webp" alt="Entrando en El beso" width="100%" />
       <br /><b>El beso</b> · 2014<br /><sub>Obra original de: Gustav Klimt</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/img/pink-roses.webp" alt="Entrando en Rosas" width="100%" />
+      <br /><b>Rosas</b> · 2010<br /><sub>Obra original de: Lola Ades</sub>
     </td>
   </tr>
 </table>
@@ -67,8 +67,8 @@ Son diez, y cada uno tiene su propio mundo por dentro. Lo que rodea al lienzo sa
       <br /><b>Rosas blancas</b> · 2010<br /><sub>Obra original de: Lola Ades</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/pink-roses.webp" alt="Entrando en Rosas" width="100%" />
-      <br /><b>Rosas</b> · 2010<br /><sub>Obra original de: Lola Ades</sub>
+      <img src="docs/img/siesta.webp" alt="Entrando en Siesta entre flores" width="100%" />
+      <br /><b>Siesta entre flores</b> · 2025<br /><sub>Obra original de: Konstantin Razumov</sub>
     </td>
   </tr>
   <tr>
@@ -77,8 +77,8 @@ Son diez, y cada uno tiene su propio mundo por dentro. Lo que rodea al lienzo sa
       <br /><b>Peras y manzanas</b> · 2011
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/siesta.webp" alt="Entrando en Siesta entre flores" width="100%" />
-      <br /><b>Siesta entre flores</b> · 2025<br /><sub>Obra original de: Konstantin Razumov</sub>
+      <img src="docs/img/autumn.webp" alt="Entrando en Otoño en el arroyo" width="100%" />
+      <br /><b>Otoño en el arroyo</b> · 2011
     </td>
   </tr>
 </table>

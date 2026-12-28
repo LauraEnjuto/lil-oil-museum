@@ -25,8 +25,8 @@ There are ten, each with its own world inside. Everything around the canvas come
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/autumn.webp" alt="Stepping into Autumn by the stream" width="100%" />
-      <br /><b>Autumn by the stream</b> · 2011
+      <img src="docs/img/ballerinas.webp" alt="Stepping into Ballerinas" width="100%" />
+      <br /><b>Ballerinas</b> · 2016<br /><sub>Original work by: Konstantin Razumov, <a href="https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s">"Is Mum out there?"</a></sub>
     </td>
     <td width="50%" align="center" valign="top">
       <img src="docs/img/robin-blue.webp" alt="Stepping into Blue robin" width="100%" />
@@ -35,12 +35,12 @@ There are ten, each with its own world inside. Everything around the canvas come
   </tr>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/ballerinas.webp" alt="Stepping into Ballerinas" width="100%" />
-      <br /><b>Ballerinas</b> · 2016<br /><sub>Original work by: Konstantin Razumov, <a href="https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s">"Is Mum out there?"</a></sub>
-    </td>
-    <td width="50%" align="center" valign="top">
       <img src="docs/img/the-kiss.webp" alt="Stepping into The kiss" width="100%" />
       <br /><b>The kiss</b> · 2014<br /><sub>Original work by: Gustav Klimt</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/img/pink-roses.webp" alt="Stepping into Roses" width="100%" />
+      <br /><b>Roses</b> · 2010<br /><sub>Original work by: Lola Ades</sub>
     </td>
   </tr>
 </table>
@@ -67,8 +67,8 @@ There are ten, each with its own world inside. Everything around the canvas come
       <br /><b>White roses</b> · 2010<br /><sub>Original work by: Lola Ades</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/pink-roses.webp" alt="Stepping into Roses" width="100%" />
-      <br /><b>Roses</b> · 2010<br /><sub>Original work by: Lola Ades</sub>
+      <img src="docs/img/siesta.webp" alt="Stepping into Nap among flowers" width="100%" />
+      <br /><b>Nap among flowers</b> · 2025<br /><sub>Original work by: Konstantin Razumov</sub>
     </td>
   </tr>
   <tr>
@@ -77,8 +77,8 @@ There are ten, each with its own world inside. Everything around the canvas come
       <br /><b>Pears and apples</b> · 2011
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="docs/img/siesta.webp" alt="Stepping into Nap among flowers" width="100%" />
-      <br /><b>Nap among flowers</b> · 2025<br /><sub>Original work by: Konstantin Razumov</sub>
+      <img src="docs/img/autumn.webp" alt="Stepping into Autumn by the stream" width="100%" />
+      <br /><b>Autumn by the stream</b> · 2011
     </td>
   </tr>
 </table>
