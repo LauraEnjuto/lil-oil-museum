@@ -14,6 +14,10 @@
   <img src="https://img.shields.io/badge/Node-20.19%2B-5f8a5a?style=flat-square&labelColor=1f2f2a&logo=nodedotjs&logoColor=white" alt="Node 20.19+" />
 </p>
 
+<p align="center">
+  <a href="https://lauraenjuto.github.io/lil-oil-museum/"><b>🖼️ Visit the museum →</b></a>
+</p>
+
 A small 3D museum of the oil paintings I have made over the years. Walk around the room, click a painting and **step inside it**: the paint splits into layers and carries on beyond the canvas.
 
 <p align="center">

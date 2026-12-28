@@ -14,6 +14,10 @@
   <img src="https://img.shields.io/badge/Node-20.19%2B-5f8a5a?style=flat-square&labelColor=1f2f2a&logo=nodedotjs&logoColor=white" alt="Node 20.19+" />
 </p>
 
+<p align="center">
+  <a href="https://lauraenjuto.github.io/lil-oil-museum/"><b>🖼️ Entrar en el museo →</b></a>
+</p>
+
 Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Paseas por la sala, haces clic en un cuadro y **entras en él**: la pintura se separa en capas y sigue más allá del lienzo.
 
 <p align="center">
