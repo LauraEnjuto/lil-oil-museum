@@ -58,7 +58,7 @@ export default class Labels
         {
             // Only the painting in front shows its label, so there's no doubt whose it is
             const opacity = present * (1 - THREE.MathUtils.smoothstep(walk.distanceTo(index), 0.12, 0.45))
-            const away = opacity === 0 || !this.world.canvases
+            const away = opacity === 0 || state === 'loading'
             if(label.hidden !== away)
                 label.hidden = away
             if(away)
