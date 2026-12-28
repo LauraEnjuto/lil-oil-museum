@@ -153,10 +153,4 @@ The details of each painting are in [paintings.js](src/Experience/paintings.js),
 
 ## 🖼️ About the paintings
 
-I painted all of these oils by hand. Several are copies of works by other artists:
-
-- **The three robins.** Original work by: [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable)
-- **The kiss.** Original work by: Gustav Klimt
-- **Ballerinas.** Original work by: Konstantin Razumov, "Is Mum out there?"
-- **Nap among flowers.** Original work by: Konstantin Razumov
-- **White roses** and **Roses.** Original work by: Lola Ades
+I painted all of these oils by hand.

@@ -151,10 +151,4 @@ Los datos de cada cuadro están en [paintings.js](src/Experience/paintings.js), 
 
 ## 🖼️ Sobre los cuadros
 
-Todos los óleos los he pintado yo a mano. Varios son copias de obras de otros artistas:
-
-- **Los tres petirrojos.** Obra original de: [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable)
-- **El beso.** Obra original de: Gustav Klimt
-- **Bailarinas.** Obra original de: Konstantin Razumov, «Is Mum out there?»
-- **Siesta entre flores.** Obra original de: Konstantin Razumov
-- **Rosas blancas** y **Rosas.** Obra original de: Lola Ades
+Todos los óleos los he pintado yo a mano.
