@@ -46,7 +46,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
     <td width="50%"><img src="docs/img/the-kiss.webp" alt="Entrando en El beso" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Bailarinas</b> · 2016</td>
+    <td align="center"><b>Bailarinas</b> · 2016 ³</td>
     <td align="center"><b>El beso</b> · 2014 ²</td>
   </tr>
 </table>
@@ -79,13 +79,13 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
   </tr>
   <tr>
     <td align="center"><b>Peras y manzanas</b> · 2011</td>
-    <td align="center"><b>Siesta entre flores</b> · 2025</td>
+    <td align="center"><b>Siesta entre flores</b> · 2025 ⁴</td>
   </tr>
 </table>
 
 </details>
 
-<sub>¹ A partir de una obra de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² A partir de la obra de Gustav Klimt.</sub>
+<sub>¹ A partir de una obra de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² A partir de la obra de Gustav Klimt. ³ A partir de [«Is Mum out there?»](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s), de Konstantin Razumov. ⁴ A partir de una obra de Konstantin Razumov.</sub>
 
 ## 🚶 Un paseo por la sala
 
@@ -151,4 +151,4 @@ Los datos de cada cuadro están en [paintings.js](src/Experience/paintings.js), 
 
 ## 🖼️ Sobre los cuadros
 
-Todos los óleos los he pintado yo. Los tres petirrojos parten de obras de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable), y *El beso*, de la obra de Gustav Klimt.
+Todos los óleos los he pintado yo. Los tres petirrojos parten de obras de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable); *El beso*, de la obra de Gustav Klimt, y *Bailarinas* y *Siesta entre flores*, de obras de Konstantin Razumov.

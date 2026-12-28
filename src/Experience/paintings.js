@@ -62,7 +62,7 @@ const paintings = [
         ratio: 0.665,
         name: 'Bailarinas',
         details: 'Óleo sobre lienzo, 2016',
-        note: ''
+        note: 'A partir de «Is Mum out there?», de Konstantin Razumov.'
     },
     {
         id: 'fruit',
@@ -78,7 +78,7 @@ const paintings = [
         ratio: 1.222,
         name: 'Siesta entre flores',
         details: 'Óleo sobre lienzo, 2025',
-        note: ''
+        note: 'A partir de una obra de Konstantin Razumov.'
     }
 ]
 

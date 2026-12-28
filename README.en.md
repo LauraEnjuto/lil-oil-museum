@@ -48,7 +48,7 @@ The museum itself is in Spanish.
     <td width="50%"><img src="docs/img/the-kiss.webp" alt="Stepping into The kiss" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Ballerinas</b> · 2016</td>
+    <td align="center"><b>Ballerinas</b> · 2016 ³</td>
     <td align="center"><b>The kiss</b> · 2014 ²</td>
   </tr>
 </table>
@@ -81,13 +81,13 @@ The museum itself is in Spanish.
   </tr>
   <tr>
     <td align="center"><b>Pears and apples</b> · 2011</td>
-    <td align="center"><b>Nap among flowers</b> · 2025</td>
+    <td align="center"><b>Nap among flowers</b> · 2025 ⁴</td>
   </tr>
 </table>
 
 </details>
 
-<sub>¹ After a work by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² After the work by Gustav Klimt.</sub>
+<sub>¹ After a work by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² After the work by Gustav Klimt. ³ After ["Is Mum out there?"](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) by Konstantin Razumov. ⁴ After a work by Konstantin Razumov.</sub>
 
 ## 🚶 A walk around the room
 
@@ -153,4 +153,4 @@ The details of each painting are in [paintings.js](src/Experience/paintings.js),
 
 ## 🖼️ About the paintings
 
-I painted all of these oils myself. The three robins are based on works by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable), and *The kiss* on the work by Gustav Klimt.
+I painted all of these oils myself. The three robins are based on works by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable); *The kiss*, on the work by Gustav Klimt; and *Ballerinas* and *Nap among flowers*, on works by Konstantin Razumov.
