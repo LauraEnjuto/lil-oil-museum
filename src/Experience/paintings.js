@@ -8,21 +8,21 @@ const paintings = [
         mood: '#48708c',
         name: 'Petirrojo azul',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una imagen de autoría desconocida.'
+        note: 'A partir de una obra de Nataly Derevyanko.'
     },
     {
         id: 'robin-pink',
         mood: '#8a6674',
         name: 'Petirrojo rosa',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una imagen de autoría desconocida.'
+        note: 'A partir de una obra de Nataly Derevyanko.'
     },
     {
         id: 'robin-ochre',
         mood: '#8d7142',
         name: 'Petirrojo ocre',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una imagen de autoría desconocida.'
+        note: 'A partir de una obra de Nataly Derevyanko.'
     },
     {
         id: 'the-kiss',

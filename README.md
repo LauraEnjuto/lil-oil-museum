@@ -85,7 +85,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
 
 </details>
 
-<sub>¹ A partir de una imagen de autoría desconocida. ² A partir de la obra de Gustav Klimt.</sub>
+<sub>¹ A partir de una obra de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² A partir de la obra de Gustav Klimt.</sub>
 
 ## 🚶 Un paseo por la sala
 
@@ -151,4 +151,4 @@ Los datos de cada cuadro están en [paintings.js](src/Experience/paintings.js), 
 
 ## 🖼️ Sobre los cuadros
 
-Todos los óleos los he pintado yo. Los tres petirrojos parten de imágenes de autoría desconocida, y *El beso*, de la obra de Gustav Klimt.
+Todos los óleos los he pintado yo. Los tres petirrojos parten de obras de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable), y *El beso*, de la obra de Gustav Klimt.

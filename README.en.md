@@ -87,7 +87,7 @@ The museum itself is in Spanish.
 
 </details>
 
-<sub>¹ After an image of unknown authorship. ² After the work by Gustav Klimt.</sub>
+<sub>¹ After a work by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² After the work by Gustav Klimt.</sub>
 
 ## 🚶 A walk around the room
 
@@ -153,4 +153,4 @@ The details of each painting are in [paintings.js](src/Experience/paintings.js),
 
 ## 🖼️ About the paintings
 
-I painted all of these oils myself. The three robins are based on images of unknown authorship, and *The kiss* on the work by Gustav Klimt.
+I painted all of these oils myself. The three robins are based on works by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable), and *The kiss* on the work by Gustav Klimt.
