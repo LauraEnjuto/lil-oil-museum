@@ -1,0 +1,10 @@
+varying vec2 vPosition;
+
+void main()
+{
+    vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * viewMatrix * worldPosition;
+
+    // Varyings
+    vPosition = worldPosition.xy;
+}

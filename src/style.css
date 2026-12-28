@@ -1,0 +1,291 @@
+:root
+{
+    --paper: #eef3e6;
+    --wall: #1f2f2a;
+    /* Ink on paper, like the labels: an arrow, a hand, and the same hand holding on */
+    --arrow: url('./cursors/arrow.svg') 4 2, auto;
+    --hand: url('./cursors/hand.svg') 11 2, pointer;
+    --fist: url('./cursors/fist.svg') 14 16, grabbing;
+}
+
+*
+{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body
+{
+    height: 100%;
+    overflow: hidden;
+    background: var(--wall);
+    color: var(--paper);
+    cursor: var(--arrow);
+    font-family: 'Familjen Grotesk Variable', system-ui, sans-serif;
+}
+
+.webgl
+{
+    position: fixed;
+    inset: 0;
+    outline: none;
+    touch-action: none;
+    transition: opacity 1.2s;
+}
+
+[data-state='loading'] .webgl { opacity: 0; }
+.webgl.is-over { cursor: var(--hand); }
+.webgl.is-dragged { cursor: var(--fist); }
+
+.title, .hint, .welcome
+{
+    position: fixed;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+/* Darkens the edges, and a bit more behind the opening title */
+.veil
+{
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(8 12 14 / 0.55) 115%);
+    pointer-events: none;
+}
+
+.veil::after
+{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(12 18 20 / 0.5);
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+:is([data-state='loading'], [data-state='intro']) .veil::after { opacity: 1; }
+
+/* Never in the way of the paintings */
+
+.title, .welcome, .hint { pointer-events: none; }
+
+/* It opens big in the middle and then goes to its corner */
+.title
+{
+    --size: 6.4;
+    top: 28px;
+    left: 32px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transform-origin: 0 0;
+    transition: opacity 0.5s, visibility 0.5s, transform 1.8s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+:is([data-state='loading'], [data-state='intro']) .title
+{
+    transform: translate(calc(50vw - 32px), calc(50vh - 28px)) scale(var(--size)) translate(-50%, -60%);
+}
+
+.welcome
+{
+    top: calc(50vh + 84px);
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    font-size: 20px;
+    text-align: center;
+}
+
+button
+{
+    min-height: 44px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    cursor: var(--hand);
+}
+
+button:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+button:focus-visible
+{
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Paper labels on the wall */
+.label
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 208px;
+    padding: 16px 18px;
+    background: linear-gradient(#f6f1e6, #e9e2d3);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 10px 18px -4px rgb(0 0 0 / 0.4);
+    color: #2b2622;
+    font-size: 14px;
+    line-height: 1.4;
+    transform-origin: 0 0;
+    cursor: var(--hand);
+    will-change: transform;
+}
+
+.label h2
+{
+    margin-bottom: 6px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.label-note { margin-top: 4px; color: #625950; }
+
+/* A click on the painting or its label is enough. The button is for the keyboard and screen readers */
+.label button:not(:focus-visible)
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.label button:focus-visible { padding: 0; font-size: 15px; font-weight: 600; }
+
+/* Top bar */
+.bar
+{
+    position: fixed;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    pointer-events: none;
+}
+
+.bar button { padding: 0 8px; pointer-events: auto; transition: opacity 0.5s, visibility 0.5s; }
+.back { position: absolute; left: 24px; }
+
+.sound { display: grid; place-items: center; width: 44px; }
+.sound svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.sound-off, .is-off .sound-on { display: none; }
+.is-off .sound-off { display: inline; }
+
+/* Inside, a soft shade keeps the bar readable over pale paint */
+.bar::before
+{
+    content: '';
+    position: absolute;
+    inset: 0 0 -60px;
+    z-index: -1;
+    background: linear-gradient(rgb(8 12 14 / 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+:is([data-state='entering'], [data-state='inside']) .bar::before { opacity: 1; }
+
+/* All the paintings */
+.index
+{
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 84px 32px 48px;
+    border: 0;
+    background: rgb(20 24 24 / 0.96);
+    color: var(--paper);
+    overflow-y: auto;
+}
+
+.close-index { position: fixed; top: 16px; right: 24px; padding: 0 8px; }
+
+.index-list
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 24px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.index-list button { display: block; width: 100%; text-align: left; }
+.index-list img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; }
+.index-list [aria-current] { font-weight: 600; }
+
+.announcer
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.hint
+{
+    bottom: 28px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.75), 0 0 3px rgb(0 0 0 / 0.5);
+    transform: translateX(-50%);
+}
+
+.hint:empty { display: none; }
+
+.hint::before
+{
+    content: '';
+    position: absolute;
+    inset: -28px -70px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(8 12 14 / 0.75), transparent);
+}
+
+/* What is visible in each state */
+body:is([data-state='entering'], [data-state='inside']) .title,
+body:not([data-state='intro']) .welcome,
+body:not([data-state='gallery']) .open-index,
+body[data-state='loading'] .bar button,
+body:not([data-state='entering'], [data-state='inside']) .back,
+.hint.is-hidden
+{
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Tall screens */
+@media (max-aspect-ratio: 1/1)
+{
+    .title { --size: 2.3; top: 20px; left: 20px; }
+    :is([data-state='loading'], [data-state='intro']) .title
+    {
+        transform: translate(calc(50vw - 20px), calc(50vh - 20px)) scale(var(--size)) translate(-50%, -60%);
+    }
+    .welcome { top: calc(50vh + 36px); font-size: 17px; }
+    .bar { gap: 0; padding: 8px 12px; }
+    .back { left: 12px; }
+    .label { width: min(284px, 76vw); }
+    .index { padding: 72px 20px 40px; }
+    .index-list { grid-template-columns: repeat(2, 1fr); }
+    .close-index { top: 8px; right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    *:not(.webgl) { transition: none !important; animation: none !important; }
+    .webgl { transition-duration: 0.3s; }
+}
