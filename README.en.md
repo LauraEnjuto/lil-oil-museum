@@ -73,7 +73,7 @@ The museum itself is in Spanish.
   </tr>
   <tr>
     <td align="center"><b>White roses</b> · 2010 ⁵</td>
-    <td align="center"><b>Roses</b> · 2010</td>
+    <td align="center"><b>Roses</b> · 2010 ⁵</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/fruit.webp" alt="Stepping into Pears and apples" width="100%" /></td>
@@ -87,7 +87,7 @@ The museum itself is in Spanish.
 
 </details>
 
-<sub>Original work by: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, ["Is Mum out there?"](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Roes</sub>
+<sub>Original work by: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, ["Is Mum out there?"](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Ades</sub>
 
 ## 🚶 A walk around the room
 
@@ -159,4 +159,4 @@ I painted all of these oils by hand. Several are copies of works by other artist
 - **The kiss.** Original work by: Gustav Klimt
 - **Ballerinas.** Original work by: Konstantin Razumov, "Is Mum out there?"
 - **Nap among flowers.** Original work by: Konstantin Razumov
-- **White roses.** Original work by: Lola Roes
+- **White roses** and **Roses.** Original work by: Lola Ades

@@ -71,7 +71,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
   </tr>
   <tr>
     <td align="center"><b>Rosas blancas</b> · 2010 ⁵</td>
-    <td align="center"><b>Rosas</b> · 2010</td>
+    <td align="center"><b>Rosas</b> · 2010 ⁵</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/img/fruit.webp" alt="Entrando en Peras y manzanas" width="100%" /></td>
@@ -85,7 +85,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
 
 </details>
 
-<sub>Obra original de: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, [«Is Mum out there?»](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Roes</sub>
+<sub>Obra original de: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, [«Is Mum out there?»](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Ades</sub>
 
 ## 🚶 Un paseo por la sala
 
@@ -157,4 +157,4 @@ Todos los óleos los he pintado yo a mano. Varios son copias de obras de otros a
 - **El beso.** Obra original de: Gustav Klimt
 - **Bailarinas.** Obra original de: Konstantin Razumov, «Is Mum out there?»
 - **Siesta entre flores.** Obra original de: Konstantin Razumov
-- **Rosas blancas.** Obra original de: Lola Roes
+- **Rosas blancas** y **Rosas.** Obra original de: Lola Ades

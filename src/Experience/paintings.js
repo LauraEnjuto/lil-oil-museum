@@ -38,7 +38,7 @@ const paintings = [
         ratio: 0.81,
         name: 'Rosas blancas',
         details: 'Óleo sobre lienzo, 2010',
-        note: 'Obra original de: Lola Roes'
+        note: 'Obra original de: Lola Ades'
     },
     {
         id: 'autumn',
@@ -54,7 +54,7 @@ const paintings = [
         ratio: 0.735,
         name: 'Rosas',
         details: 'Óleo sobre lienzo, 2010',
-        note: ''
+        note: 'Obra original de: Lola Ades'
     },
     {
         id: 'ballerinas',

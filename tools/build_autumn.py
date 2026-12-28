@@ -1,167 +1,158 @@
-"""Splits the autumn stream into planes, each one going on past the canvas with its own strokes.
-Run from the project root, one call per plane (they can run together):
-python tools/build_autumn.py background | meadow | trunks | canopy | bank | stream | cascade | rocks | leaf"""
-import sys
+"""Splits the autumn stream into a floor that lies down, the trees that stand on it and the wall of
+hills behind, each one going on past the canvas. Run from the project root: python tools/build_autumn.py
+autumn-flat.png is the painting with the colour of the lamp taken out; autumn-clear.png is the same
+without the two big trees nor the signature, so there is a whole meadow behind them."""
 import numpy as np
-from PIL import Image, ImageFilter
-from painting_tools import SIZE, blur, grow, save_loose_piece, shape_mask, spread_colors
-from real_paint import CANVAS, WIDTH, cut_strokes, paint
+from PIL import Image, ImageDraw, ImageFilter
+from painting_tools import SIZE, blur, grow, save_loose_piece, shape_mask
 
 OUTPUT = 'static/worlds/autumn/'
-flat = np.asarray(Image.open('paintings/autumn-flat.png').convert('RGB'), float)
-# The canvas is upright: it goes in the middle of a square, to share the tools of the robins
-SIDE = (SIZE - flat.shape[1]) // 2
-painting = np.zeros((SIZE, SIZE, 3))
-painting[:, SIDE:SIDE + flat.shape[1]] = flat
-canvas = np.zeros((SIZE, SIZE), bool)
-canvas[12:-6, SIDE + 6:SIDE + flat.shape[1] - 14] = True
+W, H = 1146, 1536
+HALF = H / 2
+# Pixels painted on each side, above and below the canvas
+SIDE, UP, DOWN = round(HALF * 3 - W / 2), 600, 400
+random = np.random.default_rng(11)
+
+painting = np.asarray(Image.open('paintings/autumn-flat.png').convert('RGB'), float)
+clear = np.asarray(Image.open('paintings/autumn-clear.png').convert('RGB'), float)
+
+
+def outline(*shapes):
+    return shape_mask(shapes)[:, :W]
+
+
+def soft_noise(shape, size, amount):
+    """Slow random waves, `size` pixels long."""
+    small = random.normal(0, 1, (shape[0] // size + 4, shape[1] // size + 4)).astype(np.float32)
+    big = Image.fromarray(small).resize((shape[1] + size * 2, shape[0] + size * 2), Image.Resampling.BICUBIC)
+    return np.asarray(big)[size:size + shape[0], size:size + shape[1]] * amount
+
+
+def bounce(place, first, last):
+    """Goes back and forth between two columns."""
+    span = last - first
+    place = np.abs(place) % (2 * span)
+    return first + np.where(place > span, 2 * span - place, place)
+
+
+def sample(image, x, y):
+    x, y = np.clip(x, 0, W - 1.001), np.clip(np.abs(y), 0, None)
+    y = np.where(y > H - 1, 2 * (H - 1) - y, y)
+    y = np.clip(y, 0, H - 1.001)
+    i, j = x.astype(int), y.astype(int)
+    a, b = (x - i)[..., None], (y - j)[..., None]
+    return (image[j, i] * (1 - a) + image[j, i + 1] * a) * (1 - b) + (image[j + 1, i] * (1 - a) + image[j + 1, i + 1] * a) * b
+
+
+def ramp(value, start, end):
+    amount = np.clip((value - start) / (end - start), 0, 1)
+    return amount * amount * (3 - 2 * amount)
+
+
+def widen(image):
+    """The banks go on: water and grass on the left, rocks on the right. Bent, so no mirror is noticed."""
+    rows, columns = np.mgrid[-UP:H + DOWN, -SIDE:W + SIDE].astype(float)
+    out = np.maximum(np.maximum(-columns, columns - W + 1), 0)
+    free = ramp(out, 0, 300)
+    across = soft_noise(rows.shape, 330, 45) * free
+    y = rows + soft_noise(rows.shape, 380, 26) * free
+    ragged = soft_noise(rows.shape, 45, 26) + soft_noise(rows.shape, 150, 26)
+
+    def join(near, far, start, end):
+        amount = ramp(out + ragged, start, end)[..., None]
+        return near * (1 - amount) + far * amount
+
+    result = sample(image, columns, y)
+    # Just past the canvas what touches its edge, turned round, and soon another piece of the same painting
+    left = columns < 0
+    water = sample(image, 555 - bounce((out - 45) / 1.15 + across, 0, 555), y - 22 * free)
+    result = np.where(left[..., None], join(sample(image, out / 1.1, y), water, 20, 75), result)
+    # The hills, without the trees that were in front
+    hills = sample(image, bounce(out / 1.2 + across, 350, 1120), y)
+    amount = (ramp(out + ragged, 10, 70) * (1 - ramp(rows, 655, 735)) * left)[..., None]
+    result = result * (1 - amount) + hills * amount
+
+    # On the right, only what is a rock at each height
+    first = np.interp(rows + ragged * .7, [0, 742, 743, 850, 1010, 1190, 1310, 1380, H], [350, 350, 905, 905, 935, 905, 800, 640, 640])
+    rocks = sample(image, first + bounce((out - 30) / 1.25 + across, 0, W - 1 - first), y + 18 * free)
+    return np.where((columns >= W)[..., None], join(sample(image, W - 1 - out, y), rocks, 12, 60), result)
+
+
+def save(name, layer, top, bottom, size=(3072, None), quality=88):
+    """Rows measured on the canvas."""
+    layer = layer[top + UP:bottom + UP]
+    image = Image.fromarray(np.uint8(np.clip(layer, 0, 255) + .5))
+    image = image.resize((size[0], round(layer.shape[0] * size[0] / layer.shape[1])), Image.Resampling.LANCZOS)
+    image.save(f'{OUTPUT}{name}.webp', quality=quality)
+    print(name, 'y:', round((HALF - (top + bottom) / 2) / HALF, 4), image.size)
+
+
+# The fill behind the left tree ends in a straight line: the paint on its left comes in over it
+edge = np.arange(82, 163)
+over = (1 - ramp(edge[None] - 82 + soft_noise((160, 81), 18, 14), 10, 60))[..., None]
+clear[545:705, 82:163] = clear[545:705, 82:163] * (1 - over) + clear[545:705, 163 - edge] * over
+
+# The meadow and all that is in front of it: only one sheet, so nothing in it can come loose
+floor = outline([(0, 628), (90, 640), (200, 662), (290, 690), (400, 692), (600, 706), (700, 728), (780, 752), (900, 754), (1010, 742), (W, 738), (W, H), (0, H)])
+world = widen(np.dstack([clear, blur(np.uint8(floor) * 255, 3)]))
+save('background', world[..., :3], -UP, H + DOWN)
+ground = world.copy()
+ground[UP + 900:, :, 3] = 255
+save('ground', ground, 600, H + DOWN)
+
+# The leaves
+crown = outline([(0, 0), (W, 0), (W, 480), (990, 480), (900, 520), (800, 525), (740, 540), (690, 500), (640, 470), (790, 400), (780, 350), (720, 330), (660, 370), (590, 340), (480, 350), (600, 400), (560, 440), (540, 490), (420, 455), (345, 440), (290, 480), (250, 540), (160, 560), (60, 575), (0, 600)])
 soft = blur(painting, 3)
+sky = (soft[..., 2] > 150) | (soft[..., 2] > soft[..., 0] * .88)
+crown &= ~grow(sky, 5)
+leaves = np.dstack([painting, blur(np.uint8(crown) * 255, 1.4)])
+canopy = Image.new('RGBA', (W + SIDE * 2, UP + 700))
+source = Image.fromarray(np.uint8(leaves))
+spots = [(x, y) for x in range(-SIDE, W + SIDE + 1, 105) for y in range(-UP, 440, 95) if not (150 < x < W - 150 and y > 100)]
+random.shuffle(spots)
+for x, y in spots:
+    radius = random.uniform(115, 190)
+    turns = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    edge = radius * (1 + np.convolve(random.normal(0, .3, 44), [.25, .5, .25], 'same')[2:42])
+    piece = int(radius * 1.7)
+    shape = Image.new('L', (piece * 2, piece * 2))
+    ImageDraw.Draw(shape).polygon([(piece + np.cos(t) * e * 1.15, piece + np.sin(t) * e * .8) for t, e in zip(turns, edge)], fill=255)
+    shape = np.asarray(shape.filter(ImageFilter.GaussianBlur(3)), float) / 255
+    middle = (random.uniform(200, W - 200), random.uniform(170, 390))
+    corner = (int(middle[0] - piece), int(middle[1] - piece))
+    dab = np.array(source.crop((*corner, corner[0] + piece * 2, corner[1] + piece * 2)), float)
+    dab[..., 3] *= shape
+    dab = Image.fromarray(np.uint8(dab))
+    if random.random() < .5:
+        dab = dab.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    place = (int(x + SIDE + random.normal(0, 25) - piece), int(y + UP + random.normal(0, 30) - piece))
+    crop = (max(-place[0], 0), max(-place[1], 0), dab.width, dab.height)
+    if crop[0] < crop[2] and crop[1] < crop[3] and max(place[0], 0) < canopy.width:
+        canopy.alpha_composite(dab.crop(crop), (max(place[0], 0), max(place[1], 0)))
+canopy = np.array(canopy, float)
+# On the canvas, its own leaves and gaps; its sides melt into the rest
+reach = np.minimum(np.minimum(np.arange(W), W - 1 - np.arange(W))[None], np.arange(700)[:, None])
+own = ramp(reach + soft_noise((700, W), 40, 12), 8, 60)[..., None]
+inside = np.s_[UP:UP + 700, SIDE:SIDE + W]
+canopy[inside] = canopy[inside] * (1 - own) + leaves[:700] * own
+save('canopy', canopy, -UP, 700)
 
-# From near to far. Outlines in pixels of the painting
-OUTLINES = {
-    'rocks': [
-        [(850,1115),(960,1040),(1050,1018),(1146,1015),(1146,1536),(735,1536),(790,1480),(800,1400),(880,1330),(890,1300),(780,1275),(800,1250),(870,1212)],
-        [(578,1392),(600,1345),(640,1315),(720,1290),(830,1295),(880,1325),(850,1380),(800,1400),(790,1470),(730,1492),(610,1465),(580,1430)],
-    ],
-    'cascade': [[(0,1210),(75,1195),(140,1120),(190,1100),(290,1130),(305,1090),(360,1080),(370,1105),(480,1105),(520,1125),(640,1115),(860,1125),(1146,1110),(1146,1536),(0,1536)]],
-    'stream': [[(0,1010),(240,1005),(480,985),(560,955),(700,960),(960,1010),(1146,1015),(1146,1300),(0,1300)]],
-    'bank': [[(0,975),(170,985),(270,900),(330,845),(520,838),(600,892),(680,850),(810,862),(880,862),(1000,828),(1146,822),(1146,1100),(0,1100)]],
-    'canopy': [[(0,0),(1146,0),(1146,480),(990,480),(900,520),(800,525),(740,540),(690,500),(640,470),(790,400),(780,350),(720,330),(660,370),(590,340),(480,350),(600,400),(560,440),(540,490),(420,455),(345,440),(290,480),(250,540),(160,560),(60,575),(0,600)]],
-    'trunks': [
-        [(95,605),(135,590),(150,480),(295,470),(312,425),(328,425),(318,520),(290,610),(287,770),(272,780),(303,905),(230,880),(110,838),(120,785),(95,782)],
-        [(792,520),(795,400),(850,430),(862,640),(880,780),(902,835),(780,838),(790,700)],
-    ],
-    'meadow': [[(0,625),(90,640),(290,670),(400,690),(600,705),(780,770),(900,760),(1146,745),(1146,960),(0,1040)]],
+# The trees, down to where their roots go into the grass
+TRUNKS = {
+    'trunk-left': ((60, 380, 380, 930), [(95, 600), (135, 590), (150, 480), (295, 470), (308, 415), (330, 415), (318, 520), (292, 610), (287, 770), (296, 850), (310, 905), (270, 893), (225, 872), (170, 845), (112, 832), (118, 785), (95, 782)]),
+    'trunk-right': ((760, 340, 930, 850), [(790, 420), (790, 345), (825, 410), (855, 430), (868, 640), (885, 760), (904, 832), (850, 829), (786, 824), (795, 700), (805, 600)]),
 }
-NAMES = list(OUTLINES)
-masks = {name: shape_mask([[(x + SIDE, y) for x, y in shape] for shape in shapes]) & (grow(canvas, 20)) for name, shapes in OUTLINES.items()}
-# The sky is seen through the leaves
-sky = (soft[..., 2] > 118) | (soft[..., 2] > soft[..., 0] * .8)
-masks['canopy'] &= ~grow(sky, 1)
+for name, ((left, top, right, bottom), shape) in TRUNKS.items():
+    alpha = blur(np.uint8(outline(shape)) * 255, 1.8)
+    # The grass climbs a little over the roots
+    fade = 1 - ramp(np.mgrid[0:H, 0:W][0] + soft_noise((H, W), 12, 9), bottom - 38, bottom - 12)
+    piece = np.dstack([painting, alpha * fade])[top:bottom, left:right]
+    Image.fromarray(np.uint8(piece)).save(f'{OUTPUT}{name}.webp', quality=90)
+    print(name, dict(x=round(((left + right) / 2 - W / 2) / HALF, 4), y=round((HALF - (top + bottom) / 2) / HALF, 4), size=round((right - left) / 2 / HALF, 4)))
 
-# Brush direction and change, size of the strokes, height of its top edge past the canvas (None: all), bottom, saved rows
-PLANES = {
-    'background': ((60, 40), (50, 120), None, 3072, (0, 3072)),
-    'meadow': ((-6, 14), (50, 120), ([(-1536, 740), (195, 640), (1341, 755), (3072, 700)], 32), 1250, (1440, 1960)),
-    'canopy': ((50, 60), (45, 105), None, 470, (300, 1500)),
-    'bank': ((8, 26), (50, 120), ([(-1536, 850), (195, 965), (1341, 830), (3072, 890)], 32), 1200, (1550, 1900)),
-    'stream': ((2, 7), (60, 150), ([(195, 1005), (1341, 1015)], 12), 1420, (1660, 2100)),
-    'cascade': ((2, 8), (60, 150), ([(-1536, 1130), (195, 1195), (1341, 1110), (3072, 1150)], 24), 2700, (1730, 2830)),
-    'rocks': ((10, 30), (60, 140), ([(1341, 1020), (1900, 1130), (2500, 1330), (3072, 1500)], 45), 2700, (1690, 2830)),
-}
-
-
-# Where worlds.js repeats the trunks: their tops need leaves in front
-TRUNKS = np.array([-806, -230, 1858, 2458])
-
-
-def build(name):
-    random = np.random.default_rng(len(name) * 7)
-    (angle, spread), size, edge, bottom, (first, last) = PLANES[name]
-    index = NAMES.index(name) if name in NAMES else len(NAMES)
-    nearer = np.any([masks[other] for other in NAMES[:index]], 0) if index else np.zeros_like(canvas)
-    region = masks.get(name, canvas)
-    known = region & ~grow(nearer, 5) & canvas
-    # The signature must not be repeated
-    unsigned = known.copy()
-    unsigned[1405:1530, SIDE + 10:SIDE + 185] = False
-    strokes, colors = cut_strokes(painting, unsigned, 330, angle, spread, random, size, (SIDE + 6, SIDE + flat.shape[1] - 14))
-
-    small = np.asarray(Image.fromarray(np.uint8(spread_colors(painting, unsigned))).resize((96, 96), Image.Resampling.BOX))
-    plan = np.pad(small, ((96, 96), (0, 0), (0, 0)), 'edge')
-    plan = np.pad(plan, ((0, 0), (96, 96), (0, 0)), 'symmetric')
-    plan = np.asarray(Image.fromarray(plan).filter(ImageFilter.GaussianBlur(3)), float)
-
-    # Its edge past the canvas, in pixels of the square
-    columns = np.linspace(-SIZE, SIZE * 2, 34)
-    line = None
-    if edge:
-        heights = np.interp(columns, *zip(*edge[0])) + random.normal(0, edge[1], 34) * (np.abs(columns - SIZE / 2) > SIZE * .45)
-        line = (columns, heights)
-    if name == 'canopy':
-        line = (columns, 455 + random.normal(0, 75, 34))
-    layer = Image.fromarray(np.uint8(plan)).resize((WIDTH, WIDTH), Image.Resampling.BICUBIC).convert('RGBA')
-    if name in ('background', 'canopy'):
-        layer.putalpha(255 if name == 'background' else 0)
-    else:
-        # Well under its edge there can't be holes
-        rows, across = np.mgrid[0:WIDTH, 0:WIDTH]
-        depth = (rows - CANVAS) * 1.5 - np.interp((across - CANVAS) * 1.5, *line)
-        solid = (depth > 150) & ((rows - CANVAS) * 1.5 < bottom)
-        if name == 'rocks':
-            solid &= (across - CANVAS) * 1.5 > SIDE + 1000
-        layer.putalpha(Image.fromarray(np.uint8(solid) * 255))
-
-    dabs = []
-    for cell, scale in ((92, (1.7, 2.5)), (78, (1.1, 1.7))):
-        places = [(x, y) for x in range(-40, WIDTH + 40, cell) for y in range(first - 60, last + 60, cell)]
-        random.shuffle(places)
-        for place in places:
-            x, y = random.normal(place, cell * .3)
-            across, down = (x - CANVAS) * 1.5, (y - CANVAS) * 1.5
-            limit = 0 if line is None else np.interp(across, *line)
-            inside = SIDE + 190 < across < SIDE + flat.shape[1] - 190
-            if name == 'canopy':
-                # Loose leaves towards its lower edge, with gaps for the sky
-                crown = not inside and np.abs(TRUNKS - across).min() < 150
-                if crown and down < 540:
-                    pass
-                elif down > limit or not inside and random.random() < .1 + .5 * max(1 - (limit - down) / 260, 0):
-                    continue
-            elif down > bottom or line and not inside and down < limit + 45 * scale[0]:
-                continue
-            # Nothing on the left: only the rocks of the painting and their neighbours
-            if name == 'rocks' and across < SIDE + 860:
-                continue
-            wanted = plan[int(np.clip(y / WIDTH * 288, 0, 287)), int(np.clip(x / WIDTH * 288, 0, 287))] + random.normal(0, 13)
-            nearest = np.argpartition(((colors - wanted) ** 2).sum(1), 14)[:14]
-            chosen = random.choice(nearest)
-            shift = np.clip(wanted.mean() / colors[chosen].mean(), .85, 1.12)
-            dabs.append((x, y, strokes[chosen], random.uniform(*scale), random.normal(0, spread * .4) + random.choice([0, 180]), shift))
-    paint(layer, dabs)
-
-    result = np.array(layer, float)
-    middle = np.s_[CANVAS:CANVAS * 2, CANVAS:CANVAS * 2]
-
-    def shrink(mask, softness=1.5):
-        return np.asarray(Image.fromarray(np.uint8(blur(np.uint8(mask) * 255, softness))).resize((CANVAS, CANVAS), Image.Resampling.LANCZOS), float)[..., None] / 255
-    # On the canvas it has its own shape, plus what the nearer planes hide
-    # The strokes from outside come in a little over its sides, so no straight line is left
-    ragged = [np.interp(np.arange(SIZE), np.linspace(0, SIZE, 70), random.uniform(4, 62, 70))[:, None] for _ in range(2)]
-    place = np.arange(SIZE)[None] - SIDE
-    sides = (place > ragged[0]) & (place < flat.shape[1] - ragged[1])
-    top = np.interp(np.arange(SIZE), np.linspace(0, SIZE, 70), random.uniform(8, 60, 70))
-    bottom_edge = np.interp(np.arange(SIZE), np.linspace(0, SIZE, 70), random.uniform(8, 60, 70))
-    sides &= (np.arange(SIZE)[:, None] > top) & (np.arange(SIZE)[:, None] < SIZE - bottom_edge)
-    if name != 'background':
-        within = shrink(sides, 2)
-        result[middle][..., 3:] *= shrink(region | nearer) * within + 1 - within
-    original = np.asarray(Image.fromarray(np.uint8(painting)).resize((CANVAS, CANVAS), Image.Resampling.LANCZOS), float)
-    own = shrink(known & sides, 3)
-    result[middle][..., :3] = result[middle][..., :3] * (1 - own) + original * own
-    result[middle][..., 3:] = np.maximum(result[middle][..., 3:], shrink(known & sides) * 255)
-    result = Image.fromarray(np.uint8(np.clip(result, 0, 255)), 'RGBA').crop((0, first, WIDTH, last))
-    (result.convert('RGB') if name == 'background' else result).save(f'{OUTPUT}{name}.webp', quality=85)
-    print(name, 'y:', round(-((first + last) / 2 - 1536) / 512, 3))
-
-
-def build_trunks():
-    """The trunks go up behind the leaves, and apart from the canvas they are used again"""
-    region = masks['trunks']
-    hidden = np.any([masks[other] for other in NAMES[:NAMES.index('trunks')]], 0)
-    known = region & ~grow(hidden, 3)
-    bark = known & (soft[..., 0] < 150)
-    colors = np.where(bark[..., None], painting, spread_colors(painting, bark))
-    alpha = blur(np.uint8(region) * 255, 1.5)
-    for name, half in (('trunk-left', np.s_[380:940, 270:540]), ('trunk-right', np.s_[380:860, 960:1110])):
-        piece = np.dstack([colors, alpha])[half]
-        Image.fromarray(np.uint8(piece), 'RGBA').save(f'{OUTPUT}{name}.webp', quality=88)
-
-
-for part in sys.argv[1:]:
-    if part == 'trunks':
-        build_trunks()
-    elif part == 'leaf':
-        save_loose_piece(painting, OUTPUT + 'petal.webp', [(x + SIDE, y) for x, y in [(560,272),(600,255),(650,262),(684,292),(640,306),(585,300)]])
-    else:
-        build(part)
+square = np.pad(painting, ((0, 0), (0, SIZE - W), (0, 0)))
+save_loose_piece(square, OUTPUT + 'petal.webp', [(560, 262), (600, 245), (650, 252), (684, 283), (640, 297), (585, 291)])
+wall = Image.fromarray(np.uint8(painting))
+wall.save('static/paintings/autumn.webp', quality=92)
+wall.thumbnail((320, 320), Image.Resampling.LANCZOS)
+wall.save('static/paintings/small/autumn.webp', quality=84)

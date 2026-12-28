@@ -1,6 +1,7 @@
 """Straightens the photos of the framed paintings and gives them neutral light (run from the project root).
 `white` is the colour that something white has in each photo: the wall, the frame or the canvas.
-The pears and apples had two lights at once: they have their own flatten_fruit.py."""
+The pears and apples had two lights at once: they have their own flatten_fruit.py.
+The autumn stream was finished by hand in an image editor, so it isn't here: running this would undo it."""
 import numpy as np
 from PIL import Image
 
@@ -9,7 +10,6 @@ LONG_SIDE = 1536
 PAINTINGS = {
     'the-kiss': (9, (224, 192, 147), [(93, 33), (885, 30), (873, 1224), (108, 1221)]),
     'white-roses': (11, (205, 166, 131), [(12, 100), (919, 97), (919, 1195), (38, 1210)]),
-    'autumn': (14, (222, 197, 132), [(53, 137), (869, 118), (872, 1196), (75, 1222)]),
     'pink-roses': (5, (187, 171, 144), [(48, 53), (891, 53), (891, 1184), (63, 1196)]),
     'ballerinas': (6, (221, 180, 136), [(112, 88), (876, 92), (847, 1215), (122, 1205)]),
     'siesta': (2, (240, 194, 146), [(112, 83), (1105, 92), (1108, 906), (100, 906)]),

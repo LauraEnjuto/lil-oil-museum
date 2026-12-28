@@ -160,27 +160,26 @@ const worlds = {
         view: { x: 0, y: 0, targetY: - 0.15, fov: 54, tallFov: 66, sway: 1 }
     },
     // Every plane is painted wider than the canvas, so they all belong to the layers
+    // One floor lying down, from the water to the meadow, and the trees standing on it
     'autumn': {
-        files: [ 'background', 'meadow', 'trunk-left', 'trunk-right', 'canopy', 'bank', 'stream', 'cascade', 'rocks', 'petal' ],
+        files: [ 'background', 'ground', 'trunk-left', 'trunk-right', 'canopy', 'petal' ],
+        floor: { near: 5.5, far: 17, top: 0.2 },
         layers: [
-            { name: 'background', depth: 26, size: 3 },
-            { name: 'meadow', depth: 15, y: - 0.32, size: 3 },
-            { name: 'trunk-left', depth: 11.5, x: - 0.473, y: 0.141, size: 0.176 },
-            { name: 'trunk-right', depth: 13, x: 0.348, y: 0.193, size: 0.098 },
-            { name: 'canopy', depth: 10.5, y: 1.242, size: 3, sway: 0.006 },
-            { name: 'bank', depth: 9.6, y: - 0.369, size: 3 },
-            { name: 'stream', depth: 8.4, y: - 0.672, size: 3, sway: 0.003 },
-            { name: 'cascade', depth: 6.6, y: - 1.453, size: 3, sway: 0.004 },
-            { name: 'rocks', depth: 5, y: - 1.414, size: 3 }
+            { name: 'background', depth: 17, y: 0.1302, size: 3 },
+            { name: 'ground', lying: true, y: - 0.651, size: 3 },
+            // Along the roots
+            { name: 'trunk-left', stand: [ [ - 0.62, - 0.085, 0 ], [ - 0.5, - 0.11, 0 ], [ - 0.34, - 0.17, 0 ] ], x: - 0.4596, y: 0.1471, size: 0.2083 },
+            { name: 'trunk-right', stand: [ [ 0, - 0.08, 0 ] ], x: 0.3542, y: 0.2253, size: 0.1107 },
+            { name: 'canopy', depth: 10.8, y: 0.9349, size: 3, sway: 0.005 }
         ],
         copies: [
-            { name: 'trunk-left', depth: 12.5, x: 1.42, y: 0.2, size: 0.176, order: 2.5 },
-            { name: 'trunk-right', depth: 13.5, x: - 1.3, y: 0.17, size: 0.098, order: 2.4 },
-            { name: 'trunk-left', depth: 12, x: - 2.05, y: 0.12, size: 0.176, mirror: true, order: 2.6 },
-            { name: 'trunk-right', depth: 14, x: 2.2, y: 0.22, size: 0.098, mirror: true, order: 2.3 }
+            { name: 'trunk-right', stand: [ [ 0, - 0.06, 0 ] ], x: - 1.28, y: 0.245, size: 0.1107, mirror: true, order: 2.4 },
+            { name: 'trunk-left', stand: [ [ 0, - 0.1, 0 ] ], x: - 2.05, y: 0.18, size: 0.2083, mirror: true, order: 2.6 },
+            { name: 'trunk-right', stand: [ [ 0, - 0.06, 0 ] ], x: 1.12, y: 0.245, size: 0.1107, mirror: true, order: 2.4 },
+            { name: 'trunk-left', stand: [ [ 0, - 0.08, 0 ] ], x: 1.85, y: 0.2, size: 0.2083, mirror: true, order: 2.6 }
         ],
         petalSize: [ 0.24, 0.12 ],
-        view: { x: 0, y: 0, targetY: - 0.05, fov: 52, tallFov: 66, sway: 1 }
+        view: { x: 0, y: 0.05, targetY: - 0.05, fov: 52, tallFov: 66, sway: 1 }
     },
     // The canvas is wide: 1.7415 is the square its layers were painted in, 5.2245 three of them
     'fruit': {

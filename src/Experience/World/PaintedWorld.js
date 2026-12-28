@@ -62,6 +62,9 @@ export default class PaintedWorld
 
         const mesh = new THREE.Mesh(geometry, material)
         Object.assign(mesh.userData, { depth, x, y, width: mirror ? - resize : resize, height: resize })
+        // Shaped ones are turned round vertex by vertex, and would show their back
+        if(mirror)
+            material.side = THREE.DoubleSide
         if(cup)
             this.shape(mesh, (x, y) => this.cupDepth(cup, x, y))
         else if(pole)
