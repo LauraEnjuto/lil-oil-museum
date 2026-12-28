@@ -70,7 +70,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
     <td width="50%"><img src="docs/img/pink-roses.webp" alt="Entrando en Rosas" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Rosas blancas</b> · 2010</td>
+    <td align="center"><b>Rosas blancas</b> · 2010 ⁵</td>
     <td align="center"><b>Rosas</b> · 2010</td>
   </tr>
   <tr>
@@ -85,7 +85,7 @@ Un pequeño museo 3D con los óleos que he pintado a lo largo de los años. Pase
 
 </details>
 
-<sub>¹ A partir de una obra de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² A partir de la obra de Gustav Klimt. ³ A partir de [«Is Mum out there?»](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s), de Konstantin Razumov. ⁴ A partir de una obra de Konstantin Razumov.</sub>
+<sub>Obra original de: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, [«Is Mum out there?»](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Roes</sub>
 
 ## 🚶 Un paseo por la sala
 
@@ -151,4 +151,10 @@ Los datos de cada cuadro están en [paintings.js](src/Experience/paintings.js), 
 
 ## 🖼️ Sobre los cuadros
 
-Todos los óleos los he pintado yo. Los tres petirrojos parten de obras de [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable); *El beso*, de la obra de Gustav Klimt, y *Bailarinas* y *Siesta entre flores*, de obras de Konstantin Razumov.
+Todos los óleos los he pintado yo a mano. Varios son copias de obras de otros artistas:
+
+- **Los tres petirrojos.** Obra original de: [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable)
+- **El beso.** Obra original de: Gustav Klimt
+- **Bailarinas.** Obra original de: Konstantin Razumov, «Is Mum out there?»
+- **Siesta entre flores.** Obra original de: Konstantin Razumov
+- **Rosas blancas.** Obra original de: Lola Roes

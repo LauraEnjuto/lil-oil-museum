@@ -8,21 +8,21 @@ const paintings = [
         mood: '#48708c',
         name: 'Petirrojo azul',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una obra de Nataly Derevyanko.'
+        note: 'Obra original de: Nataly Derevyanko'
     },
     {
         id: 'robin-pink',
         mood: '#8a6674',
         name: 'Petirrojo rosa',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una obra de Nataly Derevyanko.'
+        note: 'Obra original de: Nataly Derevyanko'
     },
     {
         id: 'robin-ochre',
         mood: '#8d7142',
         name: 'Petirrojo ocre',
         details: 'Óleo sobre lienzo, 2026',
-        note: 'A partir de una obra de Nataly Derevyanko.'
+        note: 'Obra original de: Nataly Derevyanko'
     },
     {
         id: 'the-kiss',
@@ -30,7 +30,7 @@ const paintings = [
         ratio: 0.654,
         name: 'El beso',
         details: 'Óleo sobre lienzo, 2014',
-        note: 'A partir de la obra de Gustav Klimt.'
+        note: 'Obra original de: Gustav Klimt'
     },
     {
         id: 'white-roses',
@@ -38,7 +38,7 @@ const paintings = [
         ratio: 0.81,
         name: 'Rosas blancas',
         details: 'Óleo sobre lienzo, 2010',
-        note: ''
+        note: 'Obra original de: Lola Roes'
     },
     {
         id: 'autumn',
@@ -62,7 +62,7 @@ const paintings = [
         ratio: 0.665,
         name: 'Bailarinas',
         details: 'Óleo sobre lienzo, 2016',
-        note: 'A partir de «Is Mum out there?», de Konstantin Razumov.'
+        note: 'Obra original de: Konstantin Razumov, «Is Mum out there?»'
     },
     {
         id: 'fruit',
@@ -78,7 +78,7 @@ const paintings = [
         ratio: 1.222,
         name: 'Siesta entre flores',
         details: 'Óleo sobre lienzo, 2025',
-        note: 'A partir de una obra de Konstantin Razumov.'
+        note: 'Obra original de: Konstantin Razumov'
     }
 ]
 

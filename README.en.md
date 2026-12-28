@@ -72,7 +72,7 @@ The museum itself is in Spanish.
     <td width="50%"><img src="docs/img/pink-roses.webp" alt="Stepping into Roses" width="100%" /></td>
   </tr>
   <tr>
-    <td align="center"><b>White roses</b> · 2010</td>
+    <td align="center"><b>White roses</b> · 2010 ⁵</td>
     <td align="center"><b>Roses</b> · 2010</td>
   </tr>
   <tr>
@@ -87,7 +87,7 @@ The museum itself is in Spanish.
 
 </details>
 
-<sub>¹ After a work by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable). ² After the work by Gustav Klimt. ³ After ["Is Mum out there?"](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) by Konstantin Razumov. ⁴ After a work by Konstantin Razumov.</sub>
+<sub>Original work by: ¹ [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable) · ² Gustav Klimt · ³ Konstantin Razumov, ["Is Mum out there?"](https://www.invaluable.com/auction-lot/russian-art-razumov-konstantin-born-1974-is-mum-o-2007-c-enlhcdyo4s) · ⁴ Konstantin Razumov · ⁵ Lola Roes</sub>
 
 ## 🚶 A walk around the room
 
@@ -153,4 +153,10 @@ The details of each painting are in [paintings.js](src/Experience/paintings.js),
 
 ## 🖼️ About the paintings
 
-I painted all of these oils myself. The three robins are based on works by [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable); *The kiss*, on the work by Gustav Klimt; and *Ballerinas* and *Nap among flowers*, on works by Konstantin Razumov.
+I painted all of these oils by hand. Several are copies of works by other artists:
+
+- **The three robins.** Original work by: [Nataly Derevyanko](https://www.etsy.com/shop/ArtFable)
+- **The kiss.** Original work by: Gustav Klimt
+- **Ballerinas.** Original work by: Konstantin Razumov, "Is Mum out there?"
+- **Nap among flowers.** Original work by: Konstantin Razumov
+- **White roses.** Original work by: Lola Roes
