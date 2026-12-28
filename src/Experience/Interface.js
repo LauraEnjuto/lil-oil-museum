@@ -79,19 +79,99 @@ export default class Interface
     {
         const { sound } = this.experience
         const button = document.querySelector('.sound')
+        const slider = document.querySelector('.sound-level input')
         const show = () =>
         {
-            button.ariaLabel = button.title = sound.on ? 'Quitar el sonido' : 'Poner el sonido'
+            const level = sound.on ? Math.round(sound.volume * 100) : 0
+            button.ariaLabel = sound.on ? 'Quitar el sonido' : 'Poner el sonido'
             button.classList.toggle('is-off', !sound.on)
+            slider.value = level
+            slider.ariaValueText = `${level} %`
+            slider.style.setProperty('--level', `${level}%`)
         }
+        const { isOpen, open } = this.setSoundLevel(slider)
         // Its own click must not count as the gesture that starts the sound
         button.addEventListener('pointerup', (event) => event.stopPropagation())
+        let touched = false
+        button.addEventListener('pointerdown', (event) => { touched = event.pointerType === 'touch' })
         button.addEventListener('click', () =>
         {
-            sound.toggle()
+            // A finger can't hover: the first tap shows the slider, and the next ones switch the sound
+            const reveals = touched && !isOpen()
+            touched = false
+            if(reveals)
+                open()
+            if(!reveals || !sound.on)
+                sound.toggle()
             show()
         })
+
+        // Sliding down to silence must not leave the volume at a whisper for the next time
+        let before = sound.volume
+        slider.addEventListener('input', () =>
+        {
+            sound.setVolume(slider.value / 100)
+            show()
+        })
+        slider.addEventListener('change', () =>
+        {
+            if(sound.on)
+                before = sound.volume
+            else
+                sound.keepVolume(before)
+        })
         show()
+    }
+
+    /**
+     * The volume slider hangs from the button: it shows up under the mouse, with a tap or with the keyboard
+     */
+    setSoundLevel(slider)
+    {
+        const control = document.querySelector('.sound-control')
+        const isOpen = () => control.classList.contains('is-open')
+        const open = () =>
+        {
+            window.clearTimeout(this.levelTimer)
+            control.classList.add('is-open')
+        }
+        const close = () =>
+        {
+            window.clearTimeout(this.levelTimer)
+            control.classList.remove('is-open')
+        }
+
+        control.addEventListener('pointerenter', (event) => { if(event.pointerType !== 'touch') open() })
+        control.addEventListener('pointerleave', (event) =>
+        {
+            // The mouse may wander off while it holds the slider
+            if(event.pointerType !== 'touch' && !event.buttons)
+                this.levelTimer = window.setTimeout(close, 300)
+        })
+        slider.addEventListener('pointerup', (event) =>
+        {
+            if(event.pointerType !== 'touch' && !control.matches(':hover'))
+                close()
+        })
+        control.addEventListener('focusin', (event) => { if(event.target.matches(':focus-visible')) open() })
+        control.addEventListener('focusout', (event) =>
+        {
+            if(!control.contains(event.relatedTarget) && !control.matches(':hover'))
+                close()
+        })
+        this.onOutside = (event) => { if(!control.contains(event.target)) close() }
+        window.addEventListener('pointerdown', this.onOutside)
+
+        // The arrows move the slider, not the visitor
+        control.addEventListener('keydown', (event) =>
+        {
+            const closes = event.key === 'Escape' && isOpen()
+            if(closes)
+                close()
+            if(closes || event.target === slider && event.key !== 'Escape')
+                event.stopPropagation()
+        })
+        return { isOpen, open }
     }
 
     /**
@@ -227,7 +307,7 @@ export default class Interface
         // Anything skips the opening
         this.onSkip = (event) =>
         {
-            if(this.world.state === 'intro' && !event.target.closest?.('.sound'))
+            if(this.world.state === 'intro' && !event.target.closest?.('.sound-control'))
                 this.world.leave()
         }
         window.addEventListener('pointerdown', this.onSkip)
@@ -294,6 +374,8 @@ export default class Interface
         window.removeEventListener('keydown', this.onKey)
         window.removeEventListener('pointerdown', this.onSkip)
         window.removeEventListener('keydown', this.onSkip)
+        window.removeEventListener('pointerdown', this.onOutside)
+        window.clearTimeout(this.levelTimer)
         window.clearTimeout(this.hintTimer)
     }
 }

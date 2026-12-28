@@ -179,6 +179,73 @@ button:focus-visible
 .sound-off, .is-off .sound-on { display: none; }
 .is-off .sound-off { display: inline; }
 
+/* A strip of paper that hangs from the button, like the labels */
+.sound-control { position: relative; }
+
+.sound-level
+{
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    padding: 14px 0;
+    background: linear-gradient(#f6f1e6, #e9e2d3);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.35), 0 10px 18px -4px rgb(0 0 0 / 0.4);
+    color: #2b2622;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+}
+
+.is-open .sound-level
+{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+.sound-level input
+{
+    display: block;
+    width: 44px;
+    height: 120px;
+    margin: 0;
+    appearance: none;
+    background: linear-gradient(to top, currentColor var(--level), rgb(43 38 34 / 0.25) var(--level)) center / 3px 100% no-repeat;
+    color: inherit;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    touch-action: none;
+    cursor: var(--hand);
+}
+
+.sound-level input:active { cursor: var(--fist); }
+.sound-level input:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.sound-level input::-webkit-slider-runnable-track { width: 44px; height: 100%; background: none; }
+.sound-level input::-moz-range-track { background: none; }
+
+.sound-level input::-webkit-slider-thumb
+{
+    width: 16px;
+    height: 16px;
+    margin-left: 14px;
+    border: 0;
+    border-radius: 50%;
+    appearance: none;
+    background: currentColor;
+}
+
+.sound-level input::-moz-range-thumb
+{
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
 /* Inside, a soft shade keeps the bar readable over pale paint */
 .bar::before
 {

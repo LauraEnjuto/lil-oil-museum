@@ -87,7 +87,7 @@ There are ten, each with its own world inside. Everything around the canvas come
 
 ## 🚶 Your visit
 
-The wall is a ring: after the last painting comes the first one again. The room changes colour with the painting in front of you, and there is ambient sound if you turn it on.
+The wall is a ring: after the last painting comes the first one again. The room changes colour with the painting in front of you, and there is music if you turn it on: one piece for the room and a different one inside each painting.
 
 <p align="center">
   <img src="docs/img/walk.webp" alt="Walking along the museum wall, with a label beside each painting" width="900" />
@@ -103,6 +103,24 @@ The wall is a ring: after the last painting comes the first one again. The room 
 | Go back to the room | "Volver a la sala" | <kbd>Esc</kbd> |
 
 If your device is set to reduce motion, the museum respects it.
+
+## 🎵 The music
+
+These are free recordings from Wikimedia Commons, in their MP3 version. The museum only adjusts their volume.
+
+| Where | Piece | Performer | Licence |
+|---|---|---|---|
+| The room | [Satie, Gymnopédie no. 1](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Robin Alciatore (Musopen) | Public domain |
+| Blue robin | [Saint-Saëns, "Volière"](https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg) | Neal and Nancy O'Doan, Seattle Youth Symphony, cond. Vilem Sokol (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Pink robin | [Grieg, "Morning Mood"](https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg) | Musopen Symphony Orchestra | Public domain |
+| Ochre robin | [Debussy, Arabesque no. 2](https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Deuxi%C3%A8me_Arabesque_-_Patrizia_Prati.ogg) | Patrizia Prati | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| The kiss | [Mahler, Adagietto](https://commons.wikimedia.org/wiki/File:Mahler_Symphony_No._5,_IV._Adagietto.ogg) | Peabody Symphony Orchestra | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| White roses | [Liszt, Consolation no. 3](https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_3.ogg) | Pracchia-78 | Public domain |
+| Autumn by the stream | [Vivaldi, "Autumn", 2nd mov.](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_2_Adagio_molto_-_John_Harrison_violin.oga) | John Harrison | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Roses | [Liszt, Liebestraum no. 3](https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Liebestraum,_Ab_Major.ogg) | Martha Goldstein (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Ballerinas | [Delibes, Pizzicato from *Sylvia*](https://commons.wikimedia.org/wiki/File:Delibes_pizzi_sylvia.ogg) | Kevin MacLeod | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Pears and apples | [Rameau, Gavotte](https://commons.wikimedia.org/wiki/File:Jean-Philippe_Rameau_-_Gavotte_and_Variations_%281%29.ogg) | Martha Goldstein (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Nap among flowers | [Debussy, "La fille aux cheveux de lin"](https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_I_Livre_Prelude_VIII..._%28...La_fille_aux_cheveux_de_lin%29_-_Patrizia_Prati.ogg) | Patrizia Prati | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ## 🧠 How it works
 
@@ -122,7 +140,7 @@ flowchart LR
 |---|---|
 | `src/Experience/` | The museum: camera, walk, labels, sound and worlds |
 | `src/shaders/` | The relief of the paint, the wall and the petals |
-| `static/` | The paintings and the layers of each world |
+| `static/` | The paintings, the layers of each world and the music |
 | `paintings/` | The original photos and the corrected canvases |
 | `tools/` | The scripts that prepare the paintings and their worlds |
 

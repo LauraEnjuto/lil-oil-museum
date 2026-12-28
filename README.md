@@ -87,7 +87,7 @@ Son diez, y cada uno tiene su propio mundo por dentro. Lo que rodea al lienzo sa
 
 ## 🚶 La visita
 
-La pared es un anillo: después del último cuadro vuelve a estar el primero. La sala cambia de color según el cuadro que tengas delante, y hay sonido ambiente si lo enciendes.
+La pared es un anillo: después del último cuadro vuelve a estar el primero. La sala cambia de color según el cuadro que tengas delante, y hay música si la enciendes: una pieza para la sala y otra distinta dentro de cada cuadro.
 
 <p align="center">
   <img src="docs/img/walk.webp" alt="Paseo por la pared del museo, con las cartelas de cada cuadro" width="900" />
@@ -103,6 +103,24 @@ La pared es un anillo: después del último cuadro vuelve a estar el primero. La
 | Volver a la sala | «Volver a la sala» | <kbd>Esc</kbd> |
 
 Si tu dispositivo tiene activada la opción de reducir el movimiento, el museo la respeta.
+
+## 🎵 La música
+
+Son grabaciones libres de Wikimedia Commons, en su versión MP3. El museo solo les ajusta el volumen.
+
+| Dónde | Pieza | Intérprete | Licencia |
+|---|---|---|---|
+| La sala | [Satie, Gymnopédie n.º 1](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Robin Alciatore (Musopen) | Dominio público |
+| Petirrojo azul | [Saint-Saëns, «Volière»](https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg) | Neal y Nancy O'Doan, Seattle Youth Symphony, dir. Vilem Sokol (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Petirrojo rosa | [Grieg, «La mañana»](https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg) | Musopen Symphony Orchestra | Dominio público |
+| Petirrojo ocre | [Debussy, Arabesca n.º 2](https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Deuxi%C3%A8me_Arabesque_-_Patrizia_Prati.ogg) | Patrizia Prati | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| El beso | [Mahler, Adagietto](https://commons.wikimedia.org/wiki/File:Mahler_Symphony_No._5,_IV._Adagietto.ogg) | Peabody Symphony Orchestra | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Rosas blancas | [Liszt, Consolación n.º 3](https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_3.ogg) | Pracchia-78 | Dominio público |
+| Otoño en el arroyo | [Vivaldi, «El otoño», 2.º mov.](https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_2_Adagio_molto_-_John_Harrison_violin.oga) | John Harrison | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Rosas | [Liszt, Sueño de amor n.º 3](https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Liebestraum,_Ab_Major.ogg) | Martha Goldstein (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Bailarinas | [Delibes, Pizzicato de *Sylvia*](https://commons.wikimedia.org/wiki/File:Delibes_pizzi_sylvia.ogg) | Kevin MacLeod | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Peras y manzanas | [Rameau, Gavota](https://commons.wikimedia.org/wiki/File:Jean-Philippe_Rameau_-_Gavotte_and_Variations_%281%29.ogg) | Martha Goldstein (Pandora Music) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| Siesta entre flores | [Debussy, «La muchacha de los cabellos de lino»](https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_I_Livre_Prelude_VIII..._%28...La_fille_aux_cheveux_de_lin%29_-_Patrizia_Prati.ogg) | Patrizia Prati | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ## 🧠 Cómo funciona
 
@@ -122,7 +140,7 @@ flowchart LR
 |---|---|
 | `src/Experience/` | El museo: cámara, paseo, cartelas, sonido y mundos |
 | `src/shaders/` | El relieve del óleo, la pared y los pétalos |
-| `static/` | Los cuadros y las capas de cada mundo |
+| `static/` | Los cuadros, las capas de cada mundo y la música |
 | `paintings/` | Las fotos originales y los lienzos ya corregidos |
 | `tools/` | Los scripts que preparan los cuadros y sus mundos |
 

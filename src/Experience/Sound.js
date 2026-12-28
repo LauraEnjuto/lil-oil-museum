@@ -1,25 +1,34 @@
 import Experience from './Experience.js'
+import { ROOM, tracks } from './music.js'
 
 const STORAGE_KEY = 'lil-oil-museum-sound'
-const VOLUME = 0.5
-// Pitch of the song and strength of the wind in each painting
-const VOICES = {
-    'robin-blue': { pitch: 1.08, wind: 0.8 },
-    'robin-pink': { pitch: 1, wind: 0.55 },
-    'robin-ochre': { pitch: 0.84, wind: 1 }
-}
+const VOLUME_KEY = 'lil-oil-museum-volume'
+// Background music: every piece is levelled in music.js, and this keeps them all low
+const LOUDEST = 0.45
+// Where the slider starts, from 0 to 1. It's squared, as ears expect: 0.7 is about half of the loudest
+const DEFAULT_VOLUME = 0.7
+// Seconds (time constants) for the music to appear, to be switched off and to pass from one piece to the other
+const FADE_IN = 1.6
+const FADE_OUT = 0.2
+// Follows the slider closely, without crackling
+const FADE_SLIDE = 0.06
+const CROSSFADE = 1.1
+// After this many time constants a fade can no longer be heard
+const SILENT = 5
 
 /**
- * Off until the visitor asks for it. Wind and birdsong, made on the spot without audio files. From the wall they sound muffled, as if
- * they came from behind the canvas, and they open up on the way in.
+ * Off until the visitor asks for it. One piece for the room and one for each painting: they take over from each other
+ * as the camera goes through the frame. Each file is only downloaded when it's about to be heard.
  */
 export default class Sound
 {
     constructor()
     {
         this.experience = new Experience()
-        this.on = this.recall()
-        this.voice = VOICES['robin-pink']
+        this.on = this.recall(STORAGE_KEY) === 'on'
+        const volume = Number(this.recall(VOLUME_KEY))
+        this.volume = volume > 0 && volume <= 1 ? volume : DEFAULT_VOLUME
+        this.inside = false
 
         // Browsers only allow sound after a click or a key
         this.onGesture = () => this.start()
@@ -29,147 +38,169 @@ export default class Sound
         document.addEventListener('visibilitychange', this.onVisibility)
     }
 
-    recall()
+    get heard()
     {
-        try { return window.localStorage.getItem(STORAGE_KEY) === 'on' }
-        catch { return false }
+        return this.on && !document.hidden
+    }
+
+    recall(key)
+    {
+        try { return window.localStorage.getItem(key) }
+        catch { return null }
+    }
+
+    remember(key, value)
+    {
+        try { window.localStorage.setItem(key, value) }
+        catch { /* Private windows: it just isn't remembered */ }
     }
 
     toggle()
     {
         this.on = !this.on
-        try { window.localStorage.setItem(STORAGE_KEY, this.on ? 'on' : 'off') }
-        catch { /* Private windows: it just isn't remembered */ }
+        this.remember(STORAGE_KEY, this.on ? 'on' : 'off')
         this.start()
         this.fade()
     }
 
+    /**
+     * From 0 to 1. Down to 0 it's switched off, and it's switched on again on the way up.
+     */
+    setVolume(volume)
+    {
+        if(volume > 0)
+            this.keepVolume(volume)
+        if(volume > 0 !== this.on)
+            this.toggle()
+        else
+            this.fade(FADE_SLIDE)
+    }
+
+    // For the next time it's switched on
+    keepVolume(volume)
+    {
+        this.volume = volume
+        this.remember(VOLUME_KEY, volume)
+    }
+
     start()
     {
-        if(this.context || !this.on)
+        if(!this.on)
             return
+        if(this.context)
+        {
+            if(this.context.state !== 'running')
+                this.context.resume()
+            return
+        }
         this.context = new AudioContext()
         this.context.resume()
         this.build(this.context)
         this.fade()
-        this.nextSong = this.context.currentTime + 1.2
     }
 
     build(context)
     {
         this.master = context.createGain()
         this.master.gain.value = 0
-        this.master.connect(context.destination)
 
-        // The canvas between the visitor and the bird
-        this.veil = context.createBiquadFilter()
-        this.veil.type = 'lowpass'
-        this.veil.frequency.value = 1800
-        this.veil.connect(this.master)
+        // Holds back the loud passages of the orchestra
+        const limiter = context.createDynamicsCompressor()
+        limiter.threshold.value = - 24
+        limiter.knee.value = 12
+        limiter.ratio.value = 8
+        limiter.attack.value = 0.01
+        limiter.release.value = 0.6
+        limiter.connect(this.master).connect(context.destination)
 
-        // Open air: a long, soft echo
-        this.air = context.createConvolver()
-        this.air.buffer = this.createNoise(context, 2.6, (t) => Math.pow(1 - t, 3.2))
-        const airLevel = context.createGain()
-        airLevel.gain.value = 0.5
-        this.air.connect(airLevel).connect(this.veil)
-
-        // Wind: noise that swells slowly
-        const wind = context.createBufferSource()
-        wind.buffer = this.createNoise(context, 6, () => 0.5)
-        wind.loop = true
-        const band = context.createBiquadFilter()
-        band.type = 'bandpass'
-        band.frequency.value = 420
-        band.Q.value = 0.6
-        const swell = context.createOscillator()
-        swell.frequency.value = 0.11
-        const swellAmount = context.createGain()
-        swellAmount.gain.value = 190
-        swell.connect(swellAmount).connect(band.frequency)
-        this.wind = context.createGain()
-        this.wind.gain.value = 0.1
-        wind.connect(band).connect(this.wind).connect(this.veil)
-        wind.start()
-        swell.start()
-    }
-
-    createNoise(context, seconds, envelope)
-    {
-        const length = Math.floor(seconds * context.sampleRate)
-        const buffer = context.createBuffer(2, length, context.sampleRate)
-        for(let channel = 0; channel < 2; channel++)
-        {
-            const data = buffer.getChannelData(channel)
-            for(let i = 0; i < length; i++)
-                data[i] = (Math.random() * 2 - 1) * envelope(i / length)
-        }
-        return buffer
+        this.room = this.createDeck(context, limiter)
+        this.painting = this.createDeck(context, limiter)
+        this.setTrack(this.room, ROOM)
     }
 
     /**
-     * A robin's phrase: a few thin whistles that slide, some of them trilled
+     * A player with its own volume. Loading it here, during the visitor's click, lets it play later on phones.
      */
-    sing(start)
+    createDeck(context, output)
     {
-        const { context, voice } = this
-        const place = context.createStereoPanner()
-        place.pan.value = Math.random() * 0.8 - 0.4
-        place.connect(this.veil)
-        place.connect(this.air)
-
-        let time = start
-        const notes = 4 + Math.floor(Math.random() * 6)
-        for(let i = 0; i < notes; i++)
-        {
-            const duration = 0.07 + Math.random() * 0.2
-            const pitch = (2300 + Math.random() * 2300) * voice.pitch
-            const whistle = context.createOscillator()
-            const level = context.createGain()
-            whistle.frequency.setValueAtTime(pitch, time)
-            whistle.frequency.exponentialRampToValueAtTime(pitch * (0.72 + Math.random() * 0.6), time + duration)
-
-            if(Math.random() < 0.35)
-            {
-                const trill = context.createOscillator()
-                const trillAmount = context.createGain()
-                trill.frequency.value = 22 + Math.random() * 14
-                trillAmount.gain.value = 260
-                trill.connect(trillAmount).connect(whistle.frequency)
-                trill.start(time)
-                trill.stop(time + duration)
-            }
-
-            level.gain.setValueAtTime(0, time)
-            level.gain.linearRampToValueAtTime(0.045 + Math.random() * 0.03, time + duration * 0.3)
-            level.gain.linearRampToValueAtTime(0, time + duration)
-            whistle.connect(level).connect(place)
-            whistle.start(time)
-            whistle.stop(time + duration + 0.02)
-            time += duration + 0.03 + Math.random() * 0.12
-        }
-        return time
+        const audio = new Audio()
+        audio.loop = true
+        audio.preload = 'none'
+        audio.load()
+        const gain = context.createGain()
+        gain.gain.value = 0
+        context.createMediaElementSource(audio).connect(gain).connect(output)
+        return { audio, gain, id: null, level: 1, goal: 0, silentAt: 0 }
     }
 
-    fade()
+    setTrack(deck, id)
+    {
+        if(deck.id === id)
+            return
+        deck.id = id
+        deck.level = tracks[id].level
+        deck.audio.src = `music/${id}.mp3`
+    }
+
+    setDeck(deck, goal)
+    {
+        const now = this.context.currentTime
+        if(goal !== deck.goal)
+        {
+            deck.goal = goal
+            deck.gain.gain.setTargetAtTime(goal * deck.level, now, CROSSFADE)
+            deck.silentAt = now + CROSSFADE * SILENT
+        }
+
+        const { audio } = deck
+        if(goal > 0 && audio.paused && !deck.starting)
+        {
+            deck.starting = true
+            // Without connection or permission it stays silent, and tries again a little later
+            audio.play()
+                .then(() => { deck.starting = false })
+                .catch(() => window.setTimeout(() => { deck.starting = false }, 2000))
+        }
+        else if(goal === 0 && !audio.paused && now > deck.silentAt)
+            audio.pause()
+    }
+
+    fade(time = this.heard ? FADE_IN : FADE_OUT)
     {
         if(!this.context)
             return
-        const heard = this.on && !document.hidden
-        this.master.gain.setTargetAtTime(heard ? VOLUME : 0, this.context.currentTime, heard ? 0.8 : 0.15)
+        const { heard, context, master } = this
+        master.gain.setTargetAtTime(heard ? LOUDEST * this.volume ** 2 : 0, context.currentTime, time)
+
+        // Once silent, nothing keeps playing or downloading
+        window.clearTimeout(this.rest)
+        if(!heard)
+            this.rest = window.setTimeout(() =>
+            {
+                this.room.audio.pause()
+                this.painting.audio.pause()
+            }, FADE_OUT * SILENT * 1000)
     }
 
     update(id, immersion)
     {
-        if(!this.context || !this.on || document.hidden)
+        if(!this.context || !this.heard)
             return
-        const now = this.context.currentTime
-        this.voice = VOICES[id] ?? this.voice
-        this.veil.frequency.setTargetAtTime(1800 * Math.pow(7, immersion), now, 0.1)
-        this.wind.gain.setTargetAtTime((0.05 + immersion * 0.16) * this.voice.wind, now, 0.3)
 
-        if(now > this.nextSong)
-            this.nextSong = this.sing(now + 0.05) + 2.5 + Math.random() * 5
+        // Two thresholds, so that hesitating at the frame doesn't make the music hesitate too
+        if(immersion > 0.25)
+            this.inside = true
+        else if(immersion < 0.15)
+            this.inside = false
+
+        // A painting without its own piece keeps the one of the room
+        const own = this.inside && id in tracks
+        if(own && this.painting.id !== id)
+            this.setTrack(this.painting, id)
+        else if(own && this.painting.goal === 0 && this.painting.audio.paused)
+            this.painting.audio.currentTime = 0
+        this.setDeck(this.painting, own ? 1 : 0)
+        this.setDeck(this.room, own ? 0 : 1)
     }
 
     destroy()
@@ -177,6 +208,9 @@ export default class Sound
         window.removeEventListener('pointerup', this.onGesture)
         window.removeEventListener('keydown', this.onGesture)
         document.removeEventListener('visibilitychange', this.onVisibility)
+        window.clearTimeout(this.rest)
+        this.room?.audio.pause()
+        this.painting?.audio.pause()
         this.context?.close()
     }
 }

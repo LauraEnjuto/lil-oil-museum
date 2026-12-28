@@ -30,13 +30,18 @@
     <header class="bar">
         <button class="back" type="button">Volver a la sala</button>
         <button class="open-index" type="button">Todos los cuadros</button>
-        <button class="sound" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/>
-                <path class="sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
-                <path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/>
-            </svg>
-        </button>
+        <div class="sound-control">
+            <button class="sound" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/>
+                    <path class="sound-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+                    <path class="sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+                </svg>
+            </button>
+            <div class="sound-level">
+                <input type="range" min="0" max="100" step="1" aria-label="Volumen" aria-orientation="vertical">
+            </div>
+        </div>
     </header>
 
     <dialog class="index" aria-label="Todos los cuadros">
